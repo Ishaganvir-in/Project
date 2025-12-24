@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="if-cards mb-4">
+    <div class="if-card">
+      <div class="label">Ideas</div>
+      <div class="value">{{ counts.ideas }}</div>
+      <div class="sub">Total</div>
+    </div>
+    <div class="if-card">
+      <div class="label">Categories</div>
+      <div class="value">{{ counts.categories }}</div>
+      <div class="sub">Total</div>
+    </div>
+    <div class="if-card">
+      <div class="label">Teams</div>
+      <div class="value">{{ counts.teams }}</div>
+      <div class="sub">Total</div>
+    </div>
+  </div>
+
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">Ideas by Status</div>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="if-table table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in by_status %}
+            <tr>
+              <td>{{ row.status }}</td>
+              <td>{{ row.c }}</td>
+            </tr>
+            {% endfor %}
+            {% if not by_status %}
+            <tr><td colspan="2">No data</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

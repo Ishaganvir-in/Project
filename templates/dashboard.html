@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary btn-sm">Logout</a>
+  </div>
+  <div class="if-cards mb-4">
+    <div class="if-card">
+      <div class="label">Ideas</div>
+      <div class="value">{{ idea_count }}</div>
+      <div class="sub">Total ideas</div>
+    </div>
+    <div class="if-card">
+      <div class="label">Categories</div>
+      <div class="value">{{ category_count }}</div>
+      <div class="sub">Available categories</div>
+    </div>
+    <div class="if-card">
+      <div class="label">Teams</div>
+      <div class="value">{{ team_count }}</div>
+      <div class="sub">Collaborating teams</div>
+    </div>
+    <div class="if-card">
+      <div class="label">Status</div>
+      <div class="value">Active</div>
+      <div class="sub">Environment</div>
+    </div>
+  </div>
+
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">Quick actions</div>
+      <div>
+        <a href="{{ url_for('idea_create') }}" class="btn btn-primary btn-sm">+ New Idea</a>
+        <a href="{{ url_for('ideas_list') }}" class="btn btn-outline-secondary btn-sm">View All</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="p-3 text-muted">Create a new idea or browse the list to manage your innovation pipeline.</div>
+    </div>
+  </div>
+{% endblock %}

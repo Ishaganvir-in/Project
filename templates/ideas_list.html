@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">All Ideas</div>
+      <div class="d-flex gap-2 align-items-center">
+        <input class="form-control form-control-sm" placeholder="Search title..." oninput="filterIdeas(this.value)" />
+        <a href="{{ url_for('idea_create') }}" class="btn btn-primary btn-sm">+ New Idea</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="if-table table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Status</th>
+              <th>Category</th>
+              <th>Team</th>
+              <th style="width:140px"></th>
+            </tr>
+          </thead>
+          <tbody id="ideasTable">
+            {% for i in ideas %}
+            {% set cls = 'badge-draft' %}
+            {% if i.status == 'in_progress' %}{% set cls='badge-inprog' %}{% endif %}
+            {% if i.status == 'completed' %}{% set cls='badge-done' %}{% endif %}
+            <tr data-title="{{ i.title|lower }}">
+              <td>{{ i.id }}</td>
+              <td><a href="{{ url_for('idea_detail', idea_id=i.id) }}">{{ i.title }}</a></td>
+              <td><span class="badge-soft {{ cls }}">{{ i.status }}</span></td>
+              <td>{{ i.category or '-' }}</td>
+              <td>{{ i.team or '-' }}</td>
+              <td>
+                <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('idea_edit', idea_id=i.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('idea_delete', idea_id=i.id) }}" class="d-inline" onsubmit="return confirm('Delete this idea?')">
+                  <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

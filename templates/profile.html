@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">Profile</div>
+    </div>
+    <div class="card-body">
+      <div class="p-3">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <small class="text-muted d-block">Name</small>
+            <div class="fs-5">{{ user.name }}</div>
+          </div>
+          <div class="col-md-6">
+            <small class="text-muted d-block">Email</small>
+            <div class="fs-5">{{ user.email }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base_public.html' %}
+{% block content %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="feature-card">
+          <h2 class="text-center mb-4">Our Team Members</h2>
+          <p class="text-center mb-4">Meet the talented individuals driving innovation at Idea Forge.</p>
+          <div class="row">
+            {% set sample_members = [
+              {'name': 'Isha Ganvir', 'email': 'ganvirisha2@gmail.com'},
+              {'name': 'Sneha Dive', 'email': 'divesneha17@gmail.com'},
+              {'name': 'Purva Badhe', 'email': 'purvabadhe2704@gmail.com'},
+              {'name': 'Vaibhavi Tayade', 'email': 'vaibhavitayade25@gmail.com'},
+              {'name': 'Sakshi Sule', 'email': 'sakshisule56@gmail.com'},
+              {'name': 'Ruchika Wasnik', 'email': 'wasnikruchika701@gmail.com'},
+              {'name': 'Snehal Kavalkar', 'email': 'kavalkarsnehal@gmail.com'},
+              {'name': 'Shruti Ambulkar', 'email': 'ambulkarshruti25@gmail.com'}
+            ] %}
+            {% for member in sample_members %}
+              <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">{{ member.name }}</h5>
+                    <p class="card-text">{{ member.email }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <p class="text-center mt-3">Total Members: 8</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

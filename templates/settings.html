@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">Settings</div>
+    </div>
+    <div class="card-body">
+      <div class="p-3">
+        <form method="post" class="vstack gap-3">
+          <div>
+            <label class="form-label">Display name</label>
+            <input type="text" name="name" class="form-control" value="{{ user.name }}" />
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Current password</label>
+              <input type="password" name="current_password" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">New password</label>
+              <input type="password" name="new_password" class="form-control" />
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

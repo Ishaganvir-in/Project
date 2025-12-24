@@ -1,0 +1,37 @@
+{% extends 'base_public.html' %}
+{% block content %}
+  <div class="hero-section">
+    <h1 class="hero-title">Welcome to Idea Forge</h1>
+    <p class="hero-subtitle">Transform your innovative ideas into reality. Collaborate, organize, and manage your creative projects with our intuitive platform.</p>
+    <div class="cta-buttons">
+      <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg me-3">Get Started</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">Log In</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h5>Capture Ideas</h5>
+          <p>Brainstorm and document your innovative ideas in one centralized location.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">🏷️</div>
+          <h5>Organize Categories</h5>
+          <p>Categorize your ideas to keep them organized and easy to find.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h5>Team Collaboration</h5>
+          <p>Work together with your team to develop and refine ideas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

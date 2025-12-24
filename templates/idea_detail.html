@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% set cls = 'badge-draft' %}
+  {% if idea.status == 'in_progress' %}{% set cls='badge-inprog' %}{% endif %}
+  {% if idea.status == 'completed' %}{% set cls='badge-done' %}{% endif %}
+
+  <div class="if-table-card">
+    <div class="card-header">
+      <div class="fw-semibold">{{ idea.title }}</div>
+      <div>
+        <a href="{{ url_for('idea_edit', idea_id=idea.id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
+        <a href="{{ url_for('ideas_list') }}" class="btn btn-primary btn-sm">Back to list</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="p-3">
+        <div class="mb-2"><span class="badge-soft {{ cls }}">{{ idea.status }}</span></div>
+        <p class="mb-3 text-secondary">{{ idea.description or 'No description' }}</p>
+        <div class="row g-3">
+          <div class="col-md-4"><small class="text-muted d-block">Category</small><strong>{{ idea.category or '-' }}</strong></div>
+          <div class="col-md-4"><small class="text-muted d-block">Team</small><strong>{{ idea.team or '-' }}</strong></div>
+          <div class="col-md-4"><small class="text-muted d-block">Created</small><strong>{{ idea.created_at }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
