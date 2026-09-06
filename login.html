@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Civic Fix</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eafaf2, #cfeee4, #9bd4d9, #1f5e7d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1100px;
+            background: #f9fffc;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(13, 53, 63, 0.22);
+            border: 4px solid rgba(23, 121, 131, 0.5);
+        }
+
+        /* Header */
+
+        .login-header {
+            background: linear-gradient(135deg, #0f6b5c, #1b8e7e, #3c7cc0);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .login-header h1 {
+            margin: 0;
+            font-size: clamp(2.6rem, 4vw, 4rem);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+        }
+
+        .login-header p {
+            margin-top: 10px;
+            color: #d9f3f7;
+            font-size: 16px;
+        }
+
+        /* Main Section */
+
+        .login-content {
+            padding: 40px;
+        }
+
+        .login-visual {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 14px 30px rgba(16, 76, 92, 0.18);
+        }
+
+        .login-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .visual-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 76, 92, 0.72), rgba(11, 26, 43, 0.4));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        .visual-overlay span {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .visual-overlay strong {
+            margin-top: 8px;
+            font-size: clamp(1.5rem, 2vw, 2.2rem);
+            line-height: 1.2;
+        }
+
+        .login-content h2 {
+            text-align: center;
+            color: #0f4c5c;
+            margin-bottom: 10px;
+        }
+
+        .login-content > p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        /* Role Cards */
+
+        .role-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .role-card {
+            border: 2px solid #dfeee9;
+            border-radius: 16px;
+            padding: 18px 16px 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: linear-gradient(180deg, #ffffff, #edf9f4);
+            overflow: hidden;
+            width: 100%;
+            font: inherit;
+            color: inherit;
+            appearance: none;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            border-color: #1d8d87;
+            box-shadow: 0 15px 28px rgba(29, 141, 135, 0.2);
+            background: linear-gradient(180deg, #f2fffb, #d7f5f0);
+        }
+
+        .role-card.selected {
+            border-color: #0f6b5c;
+            background: #ecfff8;
+        }
+
+        .role-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c4f1df, #69b9d6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 8px 18px rgba(46, 110, 148, 0.2);
+        }
+
+        .role-card h3 {
+            color: #0f4c5c;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .role-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Login Form */
+
+        .login-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+            display: none;
+        }
+
+        .login-form.show {
+            display: block;
+        }
+
+        .selected-role-title {
+            text-align: center;
+            color: #0f4c5c;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #0f4c5c;
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1f7a68, #2f81c5);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(31, 122, 104, 0.25);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #1c6a58, #246fa8);
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: none;
+            border: none;
+            color: #0f4c5c;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .home-link a {
+            color: #0f4c5c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 800px) {
+
+            .role-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-content {
+                padding: 30px 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- HEADER -->
+
+    <div class="login-header">
+        <h1>Civic Fix</h1>
+    </div>
+
+
+    <!-- LOGIN CONTENT -->
+
+    <div class="login-content">
+
+        <div id="roleSelection">
+
+            <h2>Welcome Back!</h2>
+
+            <p>Please choose how you want to access Civic Fix</p>
+
+            <div class="login-visual">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80" alt="Indian city civic infrastructure" />
+                <div class="visual-overlay">
+                    <span>Public service network</span>
+                    <strong>Building cleaner, smarter Indian cities.</strong>
+                </div>
+            </div>
+
+            <div class="role-container">
+
+                <!-- CITIZEN -->
+
+                <button type="button" class="role-card" onclick="selectRole('Citizen', '👤')">
+
+                    <div class="role-icon">👤</div>
+
+                    <h3>Citizen</h3>
+
+                    <p>
+                        Report civic problems, upload evidence,
+                        and track your issue until it is resolved.
+                    </p>
+
+                </button>
+
+
+                <!-- AUTHORIZED OFFICER -->
+
+                <button type="button" class="role-card" onclick="selectRole('Authorized Officer', '🛡️')">
+
+                    <div class="role-icon">🛡️</div>
+
+                    <h3>Authorized Officer</h3>
+
+                    <p>
+                        Review assigned issues, update progress,
+                        and help resolve civic problems.
+                    </p>
+
+                </button>
+
+
+                <!-- ADMIN -->
+
+                <button type="button" class="role-card" onclick="selectRole('Administrator', '⚙️')">
+
+                    <div class="role-icon">⚙️</div>
+
+                    <h3>Administrator</h3>
+
+                    <p>
+                        Manage the complete Civic Fix system,
+                        users, issues, assignments, and progress.
+                    </p>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="login-form" id="loginForm">
+
+            <h2 class="selected-role-title">
+                <span id="roleIcon"></span>
+                Login as <span id="selectedRole"></span>
+            </h2>
+
+
+            <form onsubmit="loginUser(event)">
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+
+            <button class="back-btn" onclick="goBack()">
+                ← Change Login Role
+            </button>
+
+        </div>
+
+
+        <div class="home-link">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let currentRole = "";
+
+    function selectRole(role, icon) {
+
+        currentRole = role;
+
+        document.getElementById("roleSelection").style.display = "none";
+
+        document.getElementById("loginForm").classList.add("show");
+
+        document.getElementById("selectedRole").innerText = role;
+
+        document.getElementById("roleIcon").innerText = icon;
+
+    }
+
+
+    function goBack() {
+
+        document.getElementById("loginForm").classList.remove("show");
+
+        document.getElementById("roleSelection").style.display = "block";
+
+        currentRole = "";
+
+    }
+
+
+    function loginUser(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+
+        // Temporary demo login
+
+        if (currentRole === "Administrator") {
+
+            window.location.href = "/admin";
+
+        }
+
+        else if (currentRole === "Authorized Officer") {
+
+            alert("Authorized Officer Dashboard will be added next!");
+
+        }
+
+        else {
+
+            alert("Citizen Dashboard will be added next!");
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
