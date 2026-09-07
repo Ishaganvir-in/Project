@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue | CivicFix</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --ink: #23372e;
+            --leaf: #426856;
+            --lime: #c9dc8d;
+            --clay: #b86746;
+            --cream: #f4f0e6;
+            --dark: #294635;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+
+        /* BACKGROUND */
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(17,40,30,.35),
+                    rgba(36,68,52,.20)
+                ),
+                url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2200&q=85')
+                center/cover;
+        }
+
+        .backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(28,52,42,.10),
+                    rgba(244,240,230,.99) 85%
+                );
+        }
+
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(1120px, calc(100% - 32px));
+            height: 68px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 22px;
+
+            border-radius: 22px;
+
+            background: rgba(34,58,46,.75);
+
+            backdrop-filter: blur(18px);
+
+            border:
+                1px solid
+                rgba(255,255,255,.30);
+
+            z-index: 100;
+
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .mark {
+            width: 32px;
+            height: 32px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--lime);
+            color: var(--ink);
+
+            border-radius: 10px 10px 10px 2px;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,.85);
+            text-decoration: none;
+
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--lime);
+        }
+
+
+        /* PAGE */
+
+        .page {
+            width: min(850px, calc(100% - 32px));
+
+            margin: auto;
+
+            padding:
+                140px
+                0
+                70px;
+        }
+
+
+        /* HEADER */
+
+        .page-header {
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+        .page-header span {
+            color: var(--clay);
+
+            font-size: 13px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: .12em;
+        }
+
+        .page-header h1 {
+            margin: 10px 0;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                clamp(38px,5vw,60px);
+
+            color: var(--ink);
+        }
+
+        .page-header p {
+            margin: auto;
+
+            max-width: 600px;
+
+            color: #ffffff;
+
+            line-height: 1.6;
+        }
+
+
+        /* FORM CARD */
+
+        .form-card {
+            padding: 35px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255,255,255,.98);
+
+            backdrop-filter:
+                blur(18px);
+
+            border:
+                1px solid
+                rgba(61,91,70,.12);
+
+            box-shadow:
+                0 25px 60px
+                rgba(25,50,38,.12);
+        }
+
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 20px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+
+        /* INPUT */
+
+        .field {
+            display: flex;
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+
+            color: var(--ink);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid
+                rgba(61,91,70,.18);
+
+            background:
+                rgba(255,255,255,.85);
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: .25s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--leaf);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(66,104,86,.10);
+        }
+
+        textarea {
+            min-height: 130px;
+
+            resize: vertical;
+        }
+
+
+        /* IMAGE UPLOAD */
+
+        .upload-box {
+            border:
+                2px dashed
+                rgba(66,104,86,.35);
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: .25s;
+
+            background:
+                rgba(201,220,141,.12);
+        }
+
+        .upload-box:hover {
+            background:
+                rgba(201,220,141,.25);
+
+            border-color:
+                var(--leaf);
+        }
+
+        .upload-icon {
+            font-size: 42px;
+        }
+
+        .upload-box h3 {
+            margin: 10px 0 5px;
+        }
+
+        .upload-box p {
+            margin: 0;
+
+            color: #718078;
+
+            font-size: 13px;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+
+        /* IMAGE PREVIEW */
+
+        #imagePreview {
+            width: 100%;
+
+            max-height: 280px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            margin-top: 15px;
+
+            display: none;
+        }
+
+
+        /* SUBMIT */
+
+        .submit-button {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: var(--dark);
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+        .submit-button:hover {
+            background: var(--leaf);
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(66,104,86,.25);
+        }
+
+        .submit-button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            font-weight: 600;
+        }
+
+        .success {
+            display: block;
+
+            background:
+                rgba(201,220,141,.45);
+
+            color: var(--dark);
+        }
+
+        .error {
+            display: block;
+
+            background:
+                rgba(184,103,70,.15);
+
+            color: #8a3f25;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="backdrop"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a
+            href="dashboard.html"
+            class="brand">
+
+            <span class="mark">
+                ✦
+            </span>
+
+            CivicFix
+
+        </a>
+
+
+        <a
+            href="dashboard.html"
+            class="back-link">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- PAGE -->
+
+    <main class="page">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <span>
+                CivicFix Reporting
+            </span>
+
+            <h1>
+                Report an Issue
+            </h1>
+
+            <p>
+
+                Help make your neighbourhood better.
+                Upload the details of the problem and
+                we'll help bring it to attention.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <div class="form-card">
+
+
+            <form id="reportForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="field">
+
+                        <label>
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- ISSUE TYPE -->
+
+                    <div class="field">
+
+                        <label>
+                            Issue Type
+                        </label>
+
+                        <select
+                            id="issueType"
+                            required>
+
+                            <option value="">
+                                Select issue type
+                            </option>
+
+                            <option value="Pothole">
+                                🕳️ Pothole
+                            </option>
+
+                            <option value="Streetlight">
+                                💡 Streetlight
+                            </option>
+
+                            <option value="Garbage">
+                                🗑️ Garbage / Waste
+                            </option>
+
+                            <option value="Water">
+                                💧 Water Problem
+                            </option>
+
+                            <option value="Road">
+                                🛣️ Road Damage
+                            </option>
+
+                            <option value="Other">
+                                ⚠️ Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- LOCATION -->
+
+                    <div class="field full">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Enter issue location"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- IMAGE UPLOAD -->
+
+                    <div class="field full">
+
+                        <label>
+                            Upload Image
+                        </label>
+
+
+                        <label
+                            for="imageInput"
+                            class="upload-box">
+
+                            <div class="upload-icon">
+                                📸
+                            </div>
+
+                            <h3>
+                                Upload a photo
+                            </h3>
+
+                            <p>
+                                Click here to select an image
+                            </p>
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept="image/*"
+                            required>
+
+
+                        <img
+                            id="imagePreview"
+                            alt="Image Preview">
+
+                    </div>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="field full">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Describe the issue in detail..."
+                            required></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="submitButton">
+
+                    Submit Report 🚀
+
+                </button>
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="message"
+                    class="message">
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <script>
+
+
+        /*
+        ==================================
+        SUPABASE CONFIGURATION
+        ==================================
+        */
+
+
+        const SUPABASE_URL =
+            "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+
+
+        const SUPABASE_ANON_KEY =
+            "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+
+
+        const supabaseClient =
+            supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_ANON_KEY
+            );
+
+
+
+        /*
+        ==================================
+        IMAGE PREVIEW
+        ==================================
+        */
+
+
+        const imageInput =
+            document.getElementById(
+                "imageInput"
+            );
+
+
+        const imagePreview =
+            document.getElementById(
+                "imagePreview"
+            );
+
+
+        imageInput.addEventListener(
+            "change",
+            function () {
+
+                const file =
+                    this.files[0];
+
+
+                if (file) {
+
+                    imagePreview.src =
+                        URL.createObjectURL(
+                            file
+                        );
+
+
+                    imagePreview.style.display =
+                        "block";
+
+                }
+
+            }
+        );
+
+
+
+        /*
+        ==================================
+        SUBMIT REPORT
+        ==================================
+        */
+
+
+        const reportForm =
+            document.getElementById(
+                "reportForm"
+            );
+
+
+        const submitButton =
+            document.getElementById(
+                "submitButton"
+            );
+
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+
+
+        reportForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "name"
+                    ).value;
+
+
+                const issueType =
+                    document.getElementById(
+                        "issueType"
+                    ).value;
+
+
+                const location =
+                    document.getElementById(
+                        "location"
+                    ).value;
+
+
+                const description =
+                    document.getElementById(
+                        "description"
+                    ).value;
+
+
+                const imageFile =
+                    imageInput.files[0];
+
+
+
+                submitButton.disabled =
+                    true;
+
+
+                submitButton.textContent =
+                    "Submitting... ⏳";
+
+
+                message.className =
+                    "message";
+
+
+                message.style.display =
+                    "none";
+
+
+
+                try {
+
+
+                    /*
+                    ==================================
+                    UPLOAD IMAGE TO SUPABASE STORAGE
+                    ==================================
+                    */
+
+
+                    const fileName =
+                        Date.now()
+                        + "-"
+                        + imageFile.name;
+
+
+                    const {
+                        data: uploadData,
+                        error: uploadError
+
+                    } = await supabaseClient
+                        .storage
+                        .from("issue-images")
+                        .upload(
+                            fileName,
+                            imageFile
+                        );
+
+
+                    if (uploadError) {
+
+                        throw uploadError;
+
+                    }
+
+
+
+                    /*
+                    ==================================
+                    GET IMAGE PUBLIC URL
+                    ==================================
+                    */
+
+
+                    const {
+                        data: publicUrlData
+
+                    } = supabaseClient
+                        .storage
+                        .from("issue-images")
+                        .getPublicUrl(
+                            fileName
+                        );
+
+
+                    const imageUrl =
+                        publicUrlData.publicUrl;
+
+
+
+                    /*
+                    ==================================
+                    SAVE REPORT TO DATABASE
+                    ==================================
+                    */
+
+
+                    const {
+                        data,
+                        error
+
+                    } = await supabaseClient
+                        .from("reports")
+                        .insert([
+
+                            {
+
+                                name:
+                                    name,
+
+                                issue_type:
+                                    issueType,
+
+                                location:
+                                    location,
+
+                                description:
+                                    description,
+
+                                image_url:
+                                    imageUrl,
+
+                                status:
+                                    "Pending"
+
+                            }
+
+                        ]);
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+
+                    /*
+                    ==================================
+                    SUCCESS MESSAGE
+                    ==================================
+                    */
+
+
+                    message.textContent =
+                        "🎉 Your issue has been reported successfully!";
+
+
+                    message.className =
+                        "message success";
+
+
+                    reportForm.reset();
+
+
+                    imagePreview.style.display =
+                        "none";
+
+
+
+                    /*
+                    Optional:
+                    Redirect to dashboard after 2 seconds
+                    */
+
+
+                    setTimeout(
+                        () => {
+
+                            window.location.href =
+                                "dashboard.html";
+
+                        },
+                        2000
+                    );
+
+
+                }
+
+
+                catch (error) {
+
+
+                    console.error(
+                        error
+                    );
+
+
+                    message.textContent =
+                        "❌ Error: "
+                        +
+                        error.message;
+
+
+                    message.className =
+                        "message error";
+
+                }
+
+
+                finally {
+
+
+                    submitButton.disabled =
+                        false;
+
+
+                    submitButton.textContent =
+                        "Submit Report 🚀";
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+</html>

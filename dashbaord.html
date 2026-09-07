@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicFix Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --ink: #23372e;
+            --leaf: #426856;
+            --lime: #c9dc8d;
+            --clay: #b86746;
+            --cream: #f4f0e6;
+            --dark: #294635;
+            --glass: rgba(255,255,255,.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(17,40,30,.70),
+                    rgba(36,68,52,.40)
+                ),
+                url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2200&q=85')
+                center/cover;
+        }
+
+        .backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(28,52,42,.45),
+                    rgba(244,240,230,.96) 85%,
+                    var(--cream)
+                );
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(1120px, calc(100% - 32px));
+            height: 68px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 17px 0 23px;
+
+            border: 1px solid rgba(255,255,255,.36);
+            border-radius: 22px;
+
+            background: rgba(34,58,46,.65);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            z-index: 100;
+
+            box-shadow:
+                0 12px 32px rgba(21,41,31,.16);
+
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .mark {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            color: #254233;
+            background: var(--lime);
+            border-radius: 10px 10px 10px 2px;
+            transform: rotate(-5deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,.80);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--lime);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .notification span {
+            position: absolute;
+            top: -4px;
+            right: -5px;
+            width: 9px;
+            height: 9px;
+            background: var(--clay);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            70% {
+                box-shadow: 0 0 0 10px rgba(184,103,70,0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(184,103,70,0);
+            }
+        }
+
+        .user-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--lime);
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            max-width: 1120px;
+            margin: auto;
+            padding: 145px 24px 80px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            position: relative;
+            padding: 45px;
+            border-radius: 28px;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #294635,
+                    #426856
+                );
+
+            color: white;
+
+            box-shadow:
+                0 25px 60px
+                rgba(25,50,38,.25);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: var(--lime);
+            opacity: .12;
+            right: -80px;
+            top: -120px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e5f1b5;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            background: var(--lime);
+            border-radius: 50%;
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            70% {
+                box-shadow:
+                    0 0 0 11px
+                    rgba(201,220,141,0);
+            }
+        }
+
+        .welcome h1 {
+            margin: 12px 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(40px,5vw,65px);
+            letter-spacing: -.04em;
+        }
+
+        .welcome h1 span {
+            color: var(--lime);
+        }
+
+        .welcome p {
+            max-width: 600px;
+            color: rgba(255,255,255,.78);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .report-button {
+            margin-top: 15px;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: var(--lime);
+            color: var(--ink);
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .report-button:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 25px
+                rgba(201,220,141,.30);
+        }
+
+        /* PARTY POPPERS */
+
+        .party {
+            position: absolute;
+            font-size: 42px;
+            animation:
+                partyFloat
+                2.5s ease-in-out infinite;
+        }
+
+        .party1 {
+            right: 80px;
+            top: 35px;
+            transform: rotate(-15deg);
+        }
+
+        .party2 {
+            right: 25px;
+            bottom: 30px;
+            transform: rotate(20deg);
+            animation-delay: .4s;
+        }
+
+        @keyframes partyFloat {
+            50% {
+                transform:
+                    translateY(-12px)
+                    rotate(10deg);
+            }
+        }
+
+        /* STATS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4,1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            border-radius: 22px;
+            background:
+                rgba(255,255,255,.65);
+            border:
+                1px solid
+                rgba(61,91,70,.12);
+            backdrop-filter:
+                blur(15px);
+            transition:
+                transform .25s;
+        }
+
+        .stat-card:hover {
+            transform:
+                translateY(-8px);
+        }
+
+        .stat-icon {
+            font-size: 26px;
+        }
+
+        .stat-card strong {
+            display: block;
+            margin-top: 18px;
+            color:
+                var(--leaf);
+            font-family:
+                "Playfair Display",
+                serif;
+            font-size: 38px;
+        }
+
+        .stat-card span {
+            display: block;
+            margin-top: 5px;
+            color: #65736b;
+            font-size: 14px;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            margin:
+                55px
+                0
+                22px;
+            display: flex;
+            align-items: center;
+            justify-content:
+                space-between;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-family:
+                "Playfair Display",
+                serif;
+            font-size: 32px;
+        }
+
+        .section-title a {
+            color:
+                var(--clay);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* REPORTS */
+
+        .reports {
+            display: grid;
+            grid-template-columns:
+                1.4fr
+                .6fr;
+            gap: 22px;
+        }
+
+        .report-list {
+            padding: 25px;
+            border-radius: 25px;
+            background:
+                rgba(255,255,255,.72);
+            border:
+                1px solid
+                rgba(61,91,70,.12);
+        }
+
+        .report-item {
+            display: flex;
+            justify-content:
+                space-between;
+            align-items: center;
+            padding:
+                18px
+                0;
+            border-bottom:
+                1px solid
+                rgba(61,91,70,.10);
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .report-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background:
+                rgba(201,220,141,.45);
+            font-size: 20px;
+        }
+
+        .report-info h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .report-info p {
+            margin:
+                5px
+                0
+                0;
+            color: #6a756e;
+            font-size: 13px;
+        }
+
+        .status {
+            padding:
+                8px
+                12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .progress {
+            background:
+                rgba(201,220,141,.50);
+            color: var(--leaf);
+        }
+
+        .resolved {
+            background:
+                rgba(66,104,86,.15);
+            color: var(--leaf);
+        }
+
+        /* QUICK ACTION */
+
+        .quick-card {
+            padding: 28px;
+            border-radius: 25px;
+            background:
+                var(--dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background:
+                var(--lime);
+            opacity: .12;
+            right: -70px;
+            bottom: -80px;
+        }
+
+        .quick-card h3 {
+            position: relative;
+            z-index: 1;
+            margin-top: 0;
+            font-family:
+                "Playfair Display",
+                serif;
+            font-size: 25px;
+        }
+
+        .quick-card p {
+            position: relative;
+            z-index: 1;
+            color:
+                rgba(255,255,255,.70);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .quick-actions {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .quick-actions button {
+            border: 1px solid
+                rgba(255,255,255,.15);
+            background:
+                rgba(255,255,255,.08);
+            color: white;
+            padding: 13px;
+            border-radius: 12px;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .quick-actions button:hover {
+            background:
+                var(--lime);
+            color:
+                var(--ink);
+            transform:
+                translateX(5px);
+        }
+
+        /* CONFETTI */
+
+        .confetti-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation:
+                fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            from {
+                transform:
+                    translateY(-30px)
+                    rotate(0deg);
+                opacity: 1;
+            }
+
+            to {
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .reports {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media(max-width: 550px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 30px;
+            }
+
+            .party {
+                display: none;
+            }
+
+            .report-item {
+                align-items:
+                    flex-start;
+                gap: 12px;
+            }
+
+            .status {
+                white-space: nowrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="backdrop"></div>
+
+    <div
+        class="confetti-container"
+        id="confettiContainer">
+    </div>
+
+    <nav>
+
+        <a href="#" class="brand">
+
+            <span class="mark">✦</span>
+
+            CivicFix
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#">Dashboard</a>
+
+            <a href="#">My Reports</a>
+
+            <a href="#">Community</a>
+
+        </div>
+
+        <div class="profile">
+
+            <div class="notification">
+
+                🔔
+
+                <span></span>
+
+            </div>
+
+            <div
+                class="user-circle"
+                id="userInitial">
+
+                U
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+
+            <div class="party party1">🎉</div>
+
+            <div class="party party2">🎊</div>
+
+            <div class="welcome-content">
+
+                <div class="eyebrow">
+
+                    <span class="pulse-dot"></span>
+
+                    Your civic dashboard
+
+                </div>
+
+                <h1>
+
+                    Hiii,
+
+                    <span id="username">User</span>
+
+                    ! 👋
+
+                </h1>
+
+                <p>
+
+                    Welcome back! Your actions are helping make
+                    your neighbourhood safer, cleaner and better.
+                    Let's create some real change today.
+
+                </p>
+
+                <button class="report-button">
+
+                    + Report a new issue
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">📝</div>
+
+                <strong>12</strong>
+
+                <span>Total Reports</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">⏳</div>
+
+                <strong>4</strong>
+
+                <span>In Progress</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">✓</div>
+
+                <strong>7</strong>
+
+                <span>Issues Resolved</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🌱</div>
+
+                <strong>92%</strong>
+
+                <span>Your Impact</span>
+
+            </div>
+
+        </section>
+
+        <div class="section-title">
+
+            <h2>Recent reports</h2>
+
+            <a href="#">View all →</a>
+
+        </div>
+
+        <section class="reports">
+
+            <div class="report-list">
+
+                <div class="report-item">
+
+                    <div class="report-info">
+
+                        <div class="report-icon">🕳️</div>
+
+                        <div>
+
+                            <h3>Pothole near Main Road</h3>
+
+                            <p>Reported 2 hours ago</p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="status progress">
+
+                        In Progress
+
+                    </span>
+
+                </div>
+
+                <div class="report-item">
+
+                    <div class="report-info">
+
+                        <div class="report-icon">💡</div>
+
+                        <div>
+
+                            <h3>Broken Streetlight</h3>
+
+                            <p>Reported yesterday</p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="status resolved">
+
+                        Resolved ✓
+
+                    </span>
+
+                </div>
+
+                <div class="report-item">
+
+                    <div class="report-info">
+
+                        <div class="report-icon">🗑️</div>
+
+                        <div>
+
+                            <h3>Waste collection issue</h3>
+
+                            <p>Reported 3 days ago</p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="status progress">
+
+                        In Progress
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="quick-card">
+
+                <h3>Make an impact ✦</h3>
+
+                <p>
+
+                    Every report brings your community
+                    one step closer to real change.
+
+                </p>
+
+                <div class="quick-actions">
+
+                    <button>
+                        📸 Upload an issue
+                    </button>
+
+                    <button>
+                        📍 View nearby reports
+                    </button>
+
+                    <button>
+                        💬 Give feedback
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <script>
+
+        /*
+        ==================================
+        SUPABASE DATABASE CONNECTION
+        ==================================
+        */
+
+        const SUPABASE_URL =
+            "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+
+
+        const SUPABASE_ANON_KEY =
+            "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+
+
+        const supabaseClient =
+            supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_ANON_KEY
+            );
+
+
+        /*
+        ==================================
+        USER NAME AFTER SUCCESSFUL LOGIN
+        ==================================
+        */
+
+        const USER_NAME = "Isha";
+
+
+        document
+            .getElementById("username")
+            .textContent = USER_NAME;
+
+
+        document
+            .getElementById("userInitial")
+            .textContent =
+            USER_NAME.charAt(0).toUpperCase();
+
+
+        /*
+        ==================================
+        PARTY CONFETTI ANIMATION
+        ==================================
+        */
+
+        const container =
+            document.getElementById(
+                "confettiContainer"
+            );
+
+
+        const colors = [
+
+            "#c9dc8d",
+            "#b86746",
+            "#426856",
+            "#ffffff",
+            "#f4f0e6"
+
+        ];
+
+
+        function createConfetti() {
+
+            for (let i = 0; i < 80; i++) {
+
+                const confetti =
+                    document.createElement("div");
+
+
+                confetti.classList.add(
+                    "confetti"
+                );
+
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+
+                confetti.style.background =
+                    colors[
+                        Math.floor(
+                            Math.random()
+                            *
+                            colors.length
+                        )
+                    ];
+
+
+                confetti.style.width =
+                    Math.random() * 10 + 5
+                    + "px";
+
+
+                confetti.style.height =
+                    Math.random() * 10 + 5
+                    + "px";
+
+
+                confetti.style.animationDuration =
+                    Math.random() * 2 + 2
+                    + "s";
+
+
+                container.appendChild(
+                    confetti
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        confetti.remove();
+
+                    },
+                    4000
+                );
+
+            }
+
+        }
+
+
+        /*
+        Play celebration animation
+        when dashboard opens
+        */
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                createConfetti();
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
